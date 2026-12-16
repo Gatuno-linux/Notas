@@ -2,9 +2,17 @@
 
 # Notas
 
+[![CI no Arch Linux](https://github.com/Gatuno-linux/Notas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Gatuno-linux/Notas/actions/workflows/ci.yml)
+
 Editor de texto em português para **CachyOS e Arch Linux x86_64**, feito com Qt 6 e Python 3. Abra um arquivo para editar ou escolha uma pasta para navegar entre documentos pela barra lateral.
 
 [Baixar a versão mais recente](https://github.com/Gatuno-linux/Notas/releases/latest) · [Compilar e testar](#compilar-e-testar) · [Relatar um problema](https://github.com/Gatuno-linux/Notas/issues)
+
+![Notas no tema escuro com a pasta Caderno aberta na barra lateral e o documento Bonito.txt em edição](docs/editor-escuro.png)
+
+| Tema claro sem a barra lateral (Ctrl+B) | Configurações de fonte (Ctrl+,) |
+| --- | --- |
+| [![Editor no tema claro](docs/editor-claro.png)](docs/editor-claro.png) | [![Escolha da fonte e do tamanho do texto](docs/configuracoes.png)](docs/configuracoes.png) |
 
 ## Instalação
 
@@ -64,6 +72,8 @@ cd Notas
 ```
 
 O script de empacotamento prepara o código em uma pasta temporária, calcula o SHA-256 do arquivo de fontes e executa o makepkg. Os testes Python verificam as operações com arquivos. O QtTest verifica a troca de tema, a edição e o fechamento da janela com e sem alterações pendentes.
+
+O [GitHub Actions](https://github.com/Gatuno-linux/Notas/actions/workflows/ci.yml) executa essas verificações em um contêiner Arch Linux a cada envio para `main` e em pull requests. Também verifica os scripts com ShellCheck e compara o pacote incorporado ao instalador com o gerado pelo makepkg.
 
 ## Remoção
 
