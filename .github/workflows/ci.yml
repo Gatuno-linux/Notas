@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notas-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arch:
+    name: Arch Linux · Python, Qt 6 e pacote
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: archlinux:base-devel
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preparar o ambiente Arch Linux
+        run: |
+          pacman -Syu --noconfirm --needed git base-devel qt6-base qt6-declarative qt6-svg \
+            desktop-file-utils python ttf-dejavu shellcheck
+          useradd --create-home --user-group builder
+
+      - name: Obter o código
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verificar os scripts
+        run: |
+          bash -n empacotar.sh
+          bash -n gerar-instalador.sh
+          shellcheck --severity=warning empacotar.sh gerar-instalador.sh
+
+      - name: Compilar e executar os testes Python e QtTest
+        run: |
+          install -d -o builder -g builder /home/builder/notas
+          git -c safe.directory="$PWD" archive HEAD | runuser -u builder -- tar -xf - -C /home/builder/notas
+          runuser -u builder -- bash -ec 'cd ~/notas && ./empacotar.sh'
+
+      - name: Validar o pacote e o instalador sem instalar
+        run: |
+          runuser -u builder -- bash -euc '
+            cd ~/notas
+            pkg=(notas-*.pkg.tar.zst)
+            test "${#pkg[@]}" -eq 1
+            ./gerar-instalador.sh "${pkg[0]}"
+            ./Instalar-Notas.run --verificar
+            sed "1,/^__PACOTE__$/d" Instalar-Notas.run | base64 -d | cmp - "${pkg[0]}"
+          '
