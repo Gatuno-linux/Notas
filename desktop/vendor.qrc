@@ -1,0 +1,20 @@
+<RCC><qresource prefix="/vendor">
+<file alias="qs/Commons/Border.qml">../tests/support/vendor/qs/Commons/Border.qml</file>
+<file alias="qs/Commons/BorderGeometry.js">../tests/support/vendor/qs/Commons/BorderGeometry.js</file>
+<file alias="qs/Commons/Color.qml">../tests/support/vendor/qs/Commons/Color.qml</file>
+<file alias="qs/Commons/Style.qml">../tests/support/vendor/qs/Commons/Style.qml</file>
+<file alias="qs/Commons/Util.qml">../tests/support/vendor/qs/Commons/Util.qml</file>
+<file alias="qs/Commons/qmldir">../tests/support/vendor/qs/Commons/qmldir</file>
+<file alias="qs/Ui/BorderOverlay.qml">../tests/support/vendor/qs/Ui/BorderOverlay.qml</file>
+<file alias="qs/Ui/BorderSurface.qml">../tests/support/vendor/qs/Ui/BorderSurface.qml</file>
+<file alias="qs/Ui/Button.qml">../tests/support/vendor/qs/Ui/Button.qml</file>
+<file alias="qs/Ui/Dropdown.qml">../tests/support/vendor/qs/Ui/Dropdown.qml</file>
+<file alias="qs/Ui/SearchableDropdown.qml">../tests/support/vendor/qs/Ui/SearchableDropdown.qml</file>
+<file alias="qs/Ui/TextField.qml">../tests/support/vendor/qs/Ui/TextField.qml</file>
+<file alias="qs/Ui/qmldir">../tests/support/vendor/qs/Ui/qmldir</file>
+</qresource><qresource prefix="/ui">
+<file alias="Document.qml">../ui/Document.qml</file>
+<file alias="EditorBase.qml">../ui/EditorBase.qml</file>
+<file alias="EditorView.qml">../ui/EditorView.qml</file>
+<file alias="FileTree.qml">../ui/FileTree.qml</file>
+</qresource></RCC>

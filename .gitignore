@@ -1,0 +1,27 @@
+# Pacotes e instaladores de release
+*.pkg.tar.*
+*.src.tar.*
+/Instalar-Notas.run
+/SHA256SUMS
+/src/
+/pkg/
+
+# Qt e qmake
+build/
+build-*/
+.qmake.stash
+.qmake.cache
+*.pro.user*
+*.o
+moc_*.cpp
+qrc_*.cpp
+*.moc
+
+# Python e arquivos locais
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+*~
+.env

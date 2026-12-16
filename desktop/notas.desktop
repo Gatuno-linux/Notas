@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Notas
+GenericName=Editor de texto
+Comment=Editor minimalista com as cores do Noctalia
+Exec=notas %f
+Icon=notas
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;
+Keywords=texto;anotações;markdown;Noctalia;
